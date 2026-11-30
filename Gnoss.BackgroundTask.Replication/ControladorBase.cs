@@ -1,4 +1,4 @@
-using System;
+锘縰sing System;
 using System.Web;
 using System.Collections.Generic;
 using System.Text;
@@ -29,7 +29,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         #region Enumeraciones
 
         /// <summary>
-        /// Enumeraci髇 para representar el estado del servicio en el log
+        /// Enumeraci贸n para representar el estado del servicio en el log
         /// </summary>
         public enum LogStatus
         {
@@ -52,7 +52,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         public static int INTERVALO_SEGUNDOS;
 
         /// <summary>
-        /// Ruta al archivo de configuraci髇 de la base de datos
+        /// Ruta al archivo de configuraci贸n de la base de datos
         /// </summary>
         protected string mFicheroConfiguracionBD;
 
@@ -73,7 +73,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         protected int mMinutoCheckPoint = -1;
 
         /// <summary>
-        /// Intervalo de tiempo para la realizaci髇 del siguiente checkpoint
+        /// Intervalo de tiempo para la realizaci贸n del siguiente checkpoint
         /// </summary>
         protected int mIntervalo = -1;
 
@@ -91,7 +91,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuraci髇 de la base de datos</param>
+        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuraci贸n de la base de datos</param>
         public ControladorBase(string pFicheroConfiguracionBD, EntityContext entityContext, LoggingService loggingService, ConfigService configService, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication, ILogger<ControladorBase> logger, ILoggerFactory loggerFactory)
         {
             mEntityContext = entityContext;
@@ -135,15 +135,15 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
 
         #endregion
 
-        #region M閠odos generales
+        #region M茅todos generales
 
-        #region P鷅licos
+        #region P煤blicos
 
         /// <summary>
         /// Carga los mantenimientos pendientes
         /// </summary>
         /// <param name="pNombreTabla"></param>
-        /// <returns>Verdad si hay alg鷑 elemento que procesar</returns>
+        /// <returns>Verdad si hay alg煤n elemento que procesar</returns>
         protected bool CargarDatos(string pNombreTabla)
         {
             bool hayElementosEnCola = false;
@@ -152,7 +152,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
 
             try
             {
-                // La primera vez que arranca el servicio, se trae las filas que hab韆n fallado antes. 
+                // La primera vez que arranca el servicio, se trae las filas que hab铆an fallado antes. 
                 short estadoMax = 2;
                 if (mTraerFilasConEstado2)
                 {

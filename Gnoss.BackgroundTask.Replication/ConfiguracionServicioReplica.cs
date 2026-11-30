@@ -1,4 +1,4 @@
-using System;
+Ôªøusing System;
 using System.Collections.Generic;
 using System.Text;
 using Es.Riam.Gnoss.Util.General;
@@ -14,12 +14,12 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         #region Miembros
 
         /// <summary>
-        /// Fichero de configuraciÛn y tabla para la replica
+        /// Fichero de configuraci√≥n y tabla para la replica
         /// </summary>
         private Dictionary<string, List<string>> mTablasReplica;
 
         /// <summary>
-        /// Fichero de configuraciÛn y tabla para la transacciÛn
+        /// Fichero de configuraci√≥n y tabla para la transacci√≥n
         /// </summary>
         private Dictionary<string, List<string>> mTablasTransacion;
 
@@ -38,7 +38,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         #region Propiedades
 
         /// <summary>
-        /// Obtiene la lista con las rutas de los ficheros de configuraciÛn de las conexiones a los virtuosos y las tablas de las que va a leer los datos.
+        /// Obtiene la lista con las rutas de los ficheros de configuraci√≥n de las conexiones a los virtuosos y las tablas de las que va a leer los datos.
         /// </summary>
         public Dictionary<string, List<string>> TablasColaReplica
         {
@@ -54,7 +54,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         }
 
         /// <summary>
-        /// Devuelve el diccionario con el fichero de configuraciÛn y la tabla de la que se van a cargar los datos para las transacciones
+        /// Devuelve el diccionario con el fichero de configuraci√≥n y la tabla de la que se van a cargar los datos para las transacciones
         /// </summary>
         public Dictionary<string, List<string>> TablasColaTransacciones
         {
@@ -79,10 +79,10 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                 this.CargarDocumento();
             }
 
-            //Contiene ls archivos de conexiÛn de las replicas y sus tablas
+            //Contiene ls archivos de conexi√≥n de las replicas y sus tablas
             mTablasReplica = new Dictionary<string, List<string>>();
 
-            //Contiene los archivos de conexiÛn y las tablas de las transacciones
+            //Contiene los archivos de conexi√≥n y las tablas de las transacciones
             mTablasTransacion = new Dictionary<string, List<string>>();
 
             XmlNode xmlConexiones = this.mRaizXml.SelectSingleNode("servicio-gnoss");
@@ -110,7 +110,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                             int tempNumConexionVirtuoso = 0;
                             if (!int.TryParse(numConexion, out tempNumConexionVirtuoso))
                             {
-                                throw new Exception("El atributo 'valor' del nodo 'archivoconexion' no est· correctamente configurado. Hay que poner un entero que representa el valor de la columna 'numConexion' de la tabla 'ConfiguracionBBDD' en la que est· la configuraciÛn del virtuoso al que tiene que apuntar el hilo '" + nombre + "'");
+                                throw new Exception("El atributo 'valor' del nodo 'archivoconexion' no est√° correctamente configurado. Hay que poner un entero que representa el valor de la columna 'numConexion' de la tabla 'ConfiguracionBBDD' en la que est√° la configuraci√≥n del virtuoso al que tiene que apuntar el hilo '" + nombre + "'");
                             }
 
                             string archivoConexionYTablaReplica = archivoConexionTransaciones + "|" + tablaTransaciones;

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Reflection;
@@ -28,17 +28,17 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         #region Miembros
 
         /// <summary>
-        /// El n�mero de la conexi�n que se debe usar para actualizar virtusos.
+        /// El número de la conexión que se debe usar para actualizar virtusos.
         /// </summary>
         private string mCadenaConexion;
 
         /// <summary>
-        /// Cadena de conexi�n que se debe usar para actualizar virtuoso.
+        /// Cadena de conexión que se debe usar para actualizar virtuoso.
         /// </summary>
         private VirtuosoConnectionData mVirtuosoConnectionData;
 
         /// <summary>
-        /// Devuelve si la cadena de conexi�n para actualizar virtuoso es una BBDD Master.
+        /// Devuelve si la cadena de conexión para actualizar virtuoso es una BBDD Master.
         /// </summary>
         private bool mDBMaster;
         private string mExchangeName;
@@ -60,8 +60,8 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuraci�n de la base de datos</param>
-        /// <param name="pTablaColaReplica">Nombre de la tabla de cola de esta r�plica</param>
+        /// <param name="pFicheroConfiguracionBD">Ruta al archivo de configuración de la base de datos</param>
+        /// <param name="pTablaColaReplica">Nombre de la tabla de cola de esta réplica</param>
         //public ControladorReplica(string pExchangeName, string pTablaColaReplica, string pCadenaConexion,  LoggingService loggingService, EntityContext entityContext, ConfigService configService, RedisCacheWrapper redisCacheWrapper, EntityContextBASE entityContextBASE, UtilidadesVirtuoso utilidadesVirtuoso)
         public ControladorReplica(string pExchangeName, string pTablaColaReplica, string pCadenaConexion,ConfigService configService, IServiceScopeFactory scopeFactory, ILogger<ControladorReplica> logger, ILoggerFactory loggerFactory)
             : base(scopeFactory, configService,logger,loggerFactory)
@@ -80,7 +80,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
 
         #endregion
 
-        #region M�todos generales
+        #region Métodos generales
         private bool mReiniciarCola = false;
 
         public void OnShutDown()
@@ -238,7 +238,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                         if (!ProcesarFila(filaReplica, false, entityContext, entityContextBASE, utilidadesVirtuoso, loggingService, servicesUtilVirtuosoAndReplication))
                         {
                             estado = filaReplica.Estado;
-                            throw new Exception($"Error al replicar instrucci�n {filaReplica.OrdenEjecucion}. Query: {filaReplica.Consulta}. Transaccion: {filaReplica.InfoExtra}");
+                            throw new Exception($"Error al replicar instrucción {filaReplica.OrdenEjecucion}. Query: {filaReplica.Consulta}. Transaccion: {filaReplica.InfoExtra}");
                         }
                     }
                     catch
@@ -279,7 +279,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         }
 
         /// <summary>
-        /// A partir del n�mero de conexi�n obtiene los dem�s datos necesarios para actualizar virtuoso.
+        /// A partir del número de conexión obtiene los demás datos necesarios para actualizar virtuoso.
         /// </summary>
         private void CargarDatosConexionVirutoso(LoggingService loggingService)
         {
@@ -318,9 +318,9 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         }
 
         /// <summary>
-        /// Procesa una fila de la cola de replicaci�n
+        /// Procesa una fila de la cola de replicación
         /// </summary>
-        /// <param name="pFilaCola">Fila de la cola de replicaci�n</param>
+        /// <param name="pFilaCola">Fila de la cola de replicación</param>
         /// <param name="pReintentarSiFalla">Verdad si se debe de reintentar la consulta en caso de error</param>
         /// <returns>Verdad si se ha procesado correctamente, falso en caso contrario</returns>
         private bool ProcesarFila(BaseComunidadDS.ColaReplicacionRow pFilaCola, bool pReintentarSiFalla, EntityContext entityContext, EntityContextBASE entityContextBASE, UtilidadesVirtuoso utilidadesVirtuoso, LoggingService loggingService, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
@@ -341,18 +341,18 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                 {
                     actualizarCola = true;
                     excepcionLanzada = false;
-                    //La replicaci�n hab�a fallado y ahora vuelve a funcionar, informo de ello. 
-                    EnviarErrorYGuardarLog(new ExcepcionDeReplicacion("Mensaje informativo: La replicaci�n de virtuoso para la conexi�n '" + mFicheroConfiguracionBDOriginal + "' y la tabla '" + mTablaColaReplica + "' vuelve a funcionar CORRECTAMENTE. "), "Servicio de replicaci�n de virtuoso restituido", loggingService);
+                    //La replicación había fallado y ahora vuelve a funcionar, informo de ello. 
+                    EnviarErrorYGuardarLog(new ExcepcionDeReplicacion("Mensaje informativo: La replicación de virtuoso para la conexión '" + mFicheroConfiguracionBDOriginal + "' y la tabla '" + mTablaColaReplica + "' vuelve a funcionar CORRECTAMENTE. "), "Servicio de replicación de virtuoso restituido", loggingService);
                 }
 
-                //�xito
+                //Éxito
                 pFilaCola.Estado = 5;
                 hayError = false;
             }
             catch (Exception ex)
             {
                 hayError = true;
-                string mensaje = "Excepci�n: " + ex.ToString() + "\n\n\tTraza: " + ex.StackTrace + "\n\nFila: " + pFilaCola["OrdenEjecucion"];
+                string mensaje = "Excepción: " + ex.ToString() + "\n\n\tTraza: " + ex.StackTrace + "\n\nFila: " + pFilaCola["OrdenEjecucion"];
 
                 //TODO: Comprobar que funciona
                 if ((ex.InnerException != null) && (ex.InnerException.StackTrace.Contains("SQLSTATE: 37000") || ex.InnerException.Message.Contains("SQLSTATE: 37000") || ex.Message.Contains("Virtuoso 37000") || ex.InnerException.Message.Contains("syntax error") || ex.InnerException.StackTrace.Contains("syntax error")) || ex.InnerException.Message.Contains("Empty string is not a valid argument"))
@@ -361,7 +361,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                     //Si no se ha mandado email, enviamos uno
                     if (mFechaEmail_UltimoErrorSintaxis == null || mFechaEmail_UltimoErrorSintaxis.AddDays(1) < DateTime.Now)
                     {
-                        EnviarErrorYGuardarLog(ex, "Servicio de replicaci�n de virtuoso restituido", loggingService);
+                        EnviarErrorYGuardarLog(ex, "Servicio de replicación de virtuoso restituido", loggingService);
                         mFechaEmail_UltimoErrorSintaxis = DateTime.Now;
                     }
                     else
@@ -380,16 +380,16 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                         pFilaCola.Estado++;
                     }
                     //Si falla insertar en una fila, guardar log
-                    string mensajeError = "Error al replicar la transacci�n: " + pFilaCola.OrdenEjecucion + ". ";
+                    string mensajeError = "Error al replicar la transacción: " + pFilaCola.OrdenEjecucion + ". ";
 
-                    //Compruebo si hab�a error previamente. Si es as�, no env�o emails continuamente. 
+                    //Compruebo si había error previamente. Si es así, no envío emails continuamente. 
                     if (!excepcionLanzada)
                     {
                         excepcion = ex;
                         if (pFilaCola.Estado == 2)
                         {
-                            mensajeError += "La replicaci�n de virtuoso para " + mTablaColaReplica + " est� PARADA. ";
-                            // Creo la excepci�n, pero se lanza al final del foreach para actualizar el estado de la fila en BD
+                            mensajeError += "La replicación de virtuoso para " + mTablaColaReplica + " está PARADA. ";
+                            // Creo la excepción, pero se lanza al final del foreach para actualizar el estado de la fila en BD
                             excepcion = new ExcepcionDeReplicacion(mensajeError, ex);
                             excepcionLanzada = true;
                         }
@@ -405,7 +405,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
             {
                 if (excepcion != null)
                 {
-                    //La replicaci�n ha fallado, lanzo la excepci�n
+                    //La replicación ha fallado, lanzo la excepción
                     throw excepcion;
                 }
             }
@@ -416,7 +416,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         }
 
         /// <summary>
-        /// Hacemos 3 intentos de la insercci�n en Virtuoso
+        /// Hacemos 3 intentos de la insercción en Virtuoso
         /// </summary>
         /// <param name="pConsulta"></param>
         private void InsertarEnVirtuoso(VirtuosoConnectionData pVirtuosoConnectionData, string pConsulta, bool pUsarHttpPost, bool pReintentarSiFalla, EntityContext entityContext, UtilidadesVirtuoso utilidadesVirtuoso, LoggingService loggingService, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
@@ -449,7 +449,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                     //Cerramos las conexiones
                     ControladorConexiones.CerrarConexiones(false);
 
-                    //Realizamos una consulta ask a virtuoso para comprobar si est� funcionando
+                    //Realizamos una consulta ask a virtuoso para comprobar si está funcionando
                     while (!utilidadesVirtuoso.VirtuosoOperativo(mVirtuosoConnectionData))
                     {
                         //Dormimos 30 segundos
@@ -475,13 +475,13 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         }
 
         /// <summary>
-        /// M�todo para enviar al servicio Modulo Base los par�metros enviados como par�metro extra
+        /// Método para enviar al servicio Modulo Base los parámetros enviados como parámetro extra
         /// </summary>
-        /// <param name="pInfoExtra">Par�metros extra para que procese el servicio m�dulo Base.</param>
+        /// <param name="pInfoExtra">Parámetros extra para que procese el servicio módulo Base.</param>
         private void EnviarFilasServicioBase(string pInfoExtra,EntityContext entityContext, EntityContextBASE entityContextBASE, LoggingService loggingService, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
         {
             string[] delimiter = { "|;|%|;|" };
-            //Insertamos en el base los nuevos par�metros
+            //Insertamos en el base los nuevos parámetros
             foreach (string nuevaFila in pInfoExtra.Split(delimiter, StringSplitOptions.RemoveEmptyEntries))
             {
                 try
@@ -495,7 +495,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                     //Tag
                     string tag = fila[1];
 
-                    //Tipo de acci�n (0 agregado) (1 eliminado)
+                    //Tipo de acción (0 agregado) (1 eliminado)
                     short accion = short.Parse(fila[2]);
 
                     //Prioridad de procesado por el servicio base.
@@ -540,7 +540,7 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
                 }
                 catch (Exception ex)
                 {
-                    loggingService.GuardarLogError("Error al agregar al base. Conexi�n '" + mFicheroConfiguracionBDOriginal + "', tabla '" + mTablaColaReplica + "'" + Environment.NewLine + ex.Message + Environment.NewLine + ex.StackTrace, mLogger);
+                    loggingService.GuardarLogError("Error al agregar al base. Conexión '" + mFicheroConfiguracionBDOriginal + "', tabla '" + mTablaColaReplica + "'" + Environment.NewLine + ex.Message + Environment.NewLine + ex.StackTrace, mLogger);
                 }
             }
         }
@@ -549,14 +549,14 @@ namespace Es.Riam.Gnoss.Win.ServicioReplicacionVirtuoso
         /// Carga los mantenimientos pendientes
         /// </summary>
         /// <param name="pNombreTabla"></param>
-        /// <returns>Verdad si hay alg�n elemento que procesar</returns>
+        /// <returns>Verdad si hay algún elemento que procesar</returns>
         protected bool CargarDatos(string pNombreTabla, EntityContext entityContext, LoggingService loggingService, IServicesUtilVirtuosoAndReplication servicesUtilVirtuosoAndReplication)
         {
             bool hayElementosEnCola = false;
 
             int numMaxItems = 200;
 
-            // La primera vez que arranca el servicio, se trae las filas que hab�an fallado antes. 
+            // La primera vez que arranca el servicio, se trae las filas que habían fallado antes. 
             short estadoMax = 2;
             if (mTraerFilasConEstado2)
             {
